@@ -1,0 +1,15 @@
+name: Зеркало Horizon
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 mirror.py
+        env:
+          GH_TOKEN: ${{ github.token }}
